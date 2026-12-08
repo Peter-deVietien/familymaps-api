@@ -40,6 +40,7 @@ The API will be available at `http://localhost:8000`. Interactive docs at `http:
 | `GET /api/demographics/us_counties_economy` | US county 10-year job growth (BLS QCEW) and business applications (Census BFS) per resident |
 | `GET /api/demographics/us_counties_fertility` | US county White NH total fertility rate, estimated from Census population pyramids |
 | `GET /api/demographics/us_counties_singles` | US county single (not married) White NH women per single White NH man, ages 20-34, from ACS 2020-2024 head counts and PUMS single shares |
+| `GET /api/demographics/us_counties_wnh_women` | US county White NH women aged 20-34 as a percent of total population (Census PEP Vintage 2025) |
 | `GET /api/demographics/fl_counties` | Florida county demographics |
 | `GET /api/demographics/fl_tracts` | Florida tract demographics |
 | `GET /api/demographics/fl_block_groups` | Florida block group demographics |
@@ -71,4 +72,10 @@ County singles data (needs a Census API key in `census_api_key` or `CENSUS_API_K
 
 ```bash
 python3 scripts/build_singles_dataset.py [--dry-run]
+```
+
+County White NH women 20-34 data (no API key needed; downloads the Census file on first run):
+
+```bash
+python3 scripts/build_wnh_women_dataset.py [--dry-run]
 ```

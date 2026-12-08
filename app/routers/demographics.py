@@ -17,6 +17,7 @@ DEMO_FILES = {
     "us_counties_economy": "US_county_economy.json",
     "us_counties_fertility": "US_county_fertility.json",
     "us_counties_singles": "US_county_singles.json",
+    "us_counties_wnh_women": "US_county_wnh_women.json",
     "fl_counties": "FL_county_demographics.json",
     "fl_tracts": "FL_tract_demographics.json",
     "fl_block_groups": "FL_block_group_demographics.json",
@@ -29,7 +30,8 @@ async def get_demographics(dataset: str, request: Request) -> Response:
 
     Datasets: us_counties, us_counties_under5, us_counties_percentages,
               us_counties_obesity, us_counties_economy, us_counties_fertility,
-              us_counties_singles, fl_counties, fl_tracts, fl_block_groups
+              us_counties_singles, us_counties_wnh_women, fl_counties,
+              fl_tracts, fl_block_groups
     """
     filename = DEMO_FILES.get(dataset)
     if not filename:
